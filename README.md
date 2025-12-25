@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KPI Command Center
 
-## Getting Started
+A cross-channel dashboard that shows whether a business is healthy — and what may happen over the next 7 days.
 
-First, run the development server:
+This demo is designed to be **readable by non-technical stakeholders**, while still reflecting **sound product + data thinking**:
+- a clear overall status
+- a “main signal” that highlights the biggest cross-channel issue
+- simple but explainable forecasting (baseline vs model)
+- human-readable drivers and recommended actions
+
+## What it demonstrates
+
+### Product thinking
+Teams often track dozens of KPIs but still struggle to understand:
+- what matters **today**
+- what is likely to break **next**
+- what to do **now**
+
+This dashboard turns raw operational metrics into:
+- an overall score (0–100)
+- a short, plain-English “main signal”
+- area views (Customer / Sales / Marketing)
+- actionable recommendations
+
+### ML (pragmatic and explainable)
+The demo includes a **baseline vs model** forecast:
+- **Baseline**: a simple estimate (moving average-style)
+- **Model**: a more sensitive estimate (simulated gradient boosting behavior)
+
+The goal is not “AI magic” — it’s showing how a lightweight model layer can surface early signals.
+
+## Features
+
+- Guided navigation (Overview → Customer → Sales → Marketing → Actions)
+- Filters:
+  - Time window (7 / 30 / 90 days)
+  - Region (EU / NA / APAC)
+  - Channel (Email / Chat / Phone)
+- Scenario sliders:
+  - Ticket volume change
+  - Marketing push change
+- Forecast chart (baseline vs model)
+- Driver explanations in plain English
+- Action suggestions with impact level
+
+## Tech stack
+
+- Next.js (App Router) + TypeScript
+- Recharts (visualizations)
+- Synthetic data generation (no real data)
+- Explainable scoring + forecasting logic
+
+## Data & privacy
+
+This demo uses **synthetic data only**.
+No real, proprietary, or customer data is included.
+
+## Local run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
